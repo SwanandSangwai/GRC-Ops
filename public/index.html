@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GRC Ops</title>
+<meta name="claude:search" content="GRC Ops is a governance, risk and compliance dashboard. People keep a compliance register, map security controls to ISO 27001, NIST CSF and CIS Controls, track implementation status, find gaps, assign departments and view readiness reports. Navy header, sidebar navigation, KPI cards and charts.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f6fa;--card:#fff;--ink:#14213d;--mut:#667085;--line:#e4e8ef;--nav:#0b1f3f;--pri:#1d4ed8;--ok:#16a34a;--warn:#f59e0b;--bad:#dc2626;--na:#9ca3af;--soft:#eef2ff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141f;--card:#172033;--ink:#e6ebf5;--mut:#9aa6bd;--line:#26324a;--nav:#08142b;--pri:#6b8cff;--soft:#1f2b4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141f;--card:#172033;--ink:#e6ebf5;--mut:#9aa6bd;--line:#26324a;--nav:#08142b;--pri:#6b8cff;--soft:#1f2b4a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--nav);color:#fff;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-weight:700;font-size:20px}.logo b{color:#4ade80}
+.user{display:flex;align-items:center;gap:10px;font-size:13px}.av{width:34px;height:34px;border-radius:50%;background:#16a34a;display:grid;place-items:center;font-weight:700}
+.wrap{display:flex;min-height:calc(100vh - 56px)}
+nav{width:210px;background:var(--card);border-right:1px solid var(--line);padding:14px 10px;flex-shrink:0}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:10px 12px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer;margin-bottom:2px}
+nav button.on{background:var(--soft);color:var(--pri);font-weight:600;box-shadow:inset 3px 0 var(--pri)}
+nav h4{margin:18px 12px 6px;font-size:13px}nav .fw{padding:4px 12px;color:var(--mut)}nav .fw:before{content:"\25CF ";color:var(--ok)}
+main{flex:1;padding:22px;min-width:0}
+h1{margin:0 0 16px;font-size:24px}h2{margin:0 0 10px;font-size:15px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.grid{display:grid;gap:14px}.k4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.k3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.kpi{display:flex;gap:14px;align-items:center}.kpi i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px}
+.kpi b{font-size:30px;display:block;line-height:1.1}.kpi span{color:var(--mut)}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0}.row .l{width:130px;font-size:13px}.row .t{flex:1;height:16px;background:var(--line);border-radius:3px;overflow:hidden}.row .t div{height:100%}.row .v{width:44px;text-align:right;font-weight:600}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:600;background:var(--bg)}
+.pill{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:600}
+.s-I,.p-Low{background:#dcfce7;color:#166534}.s-P,.p-Medium{background:#fef3c7;color:#92400e}.s-N,.p-High{background:#fee2e2;color:#991b1b}.s-A{background:#e5e7eb;color:#374151}
+input,select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.btn{background:var(--pri);color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font:inherit;font-weight:600}.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.ref{display:inline-block;background:var(--soft);color:var(--pri);padding:1px 7px;border-radius:4px;margin-right:4px;font-size:12px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:16px;cursor:pointer;font:inherit}.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.big{font-size:44px;font-weight:700}.muted{color:var(--mut)}
+@media(max-width:760px){.wrap{flex-direction:column}nav{width:100%;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav button{width:auto;white-space:nowrap}nav h4,nav .fw{display:none}.user span{display:none}main{padding:14px}}
+.heat{display:grid;grid-template-columns:24px repeat(5,1fr);gap:3px;max-width:340px;margin:auto}.heat b{display:grid;place-items:center}.hc{height:42px;display:grid;place-items:center;color:#111;font-weight:700;border-radius:3px}
+.login{max-width:360px;margin:60px auto}.login input{width:100%;margin:6px 0 12px}a.btn{text-decoration:none;display:inline-block}body.out nav,body.out #usr{display:none}
+</style>
+</head>
+<body>
+<header><div class="logo">&#9919; GRC <b>Ops</b></div><div class="user" id="usr"></div></header>
+<div class="wrap">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+const SL={I:"Implemented",P:"Partially implemented",N:"Not implemented",A:"Not applicable"};
+const DEPTS=["IT","Security","HR","Legal","Operations","Finance"];
+const FW=[["iso","ISO 27001"],["nist","NIST CSF"],["cis","CIS Controls"]];
+
+const owners={IT:"Jamie Smith",Security:"Taylor Johnson",HR:"Jordan Lee",Legal:"Casey Brown",Operations:"Morgan Davis",Finance:"Riley Chen"};
+let C=[],RK=[],FD=[],EV=[],US=[],me=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const san=l=>l.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==="string"?esc(v):v])));
+const api=async(u,o)=>{const r=await fetch(u,o&&{method:o.m,headers:o.raw?{"Content-Type":"application/octet-stream","x-filename":encodeURIComponent(o.name)}:{"Content-Type":"application/json"},body:o.raw||JSON.stringify(o.b)});
+const d=await r.json().catch(()=>({}));if(r.status===401&&u!=="/api/login"){me=null;showLogin();throw Error("auth")}if(!r.ok){alert(d.error||"Request failed");throw Error(d.error)}return d};
+const load=async()=>{[C,RK,FD,EV]=(await Promise.all(["controls","risks","findings","evidence"].map(t=>api("/api/"+t)))).map(san);US=me.role==="admin"?san(await api("/api/users")):[]};
+const boot=async()=>{try{me=san([await api("/api/me")])[0]}catch(e){return}document.body.classList.remove("out");await load();render()};
+const showLogin=()=>{document.body.classList.add("out");$("#main").innerHTML='<div class="card login"><h2>Sign in to GRC Ops</h2><input id="le" type="email" placeholder="Email" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><button class="btn" id="login">Sign in</button></div>'};
+let view="dash",F={q:"",st:"",dp:""},fwTab="iso";
+const $=s=>document.querySelector(s);
+const pct=(n,d)=>d?Math.round(n/d*100):0;
+const act=()=>C.filter(c=>c.status!=="A");
+const score=l=>{l=l.filter(c=>c.status!=="A");return pct(l.reduce((a,c)=>a+(c.status==="I"?1:c.status==="P"?.5:0),0),l.length)};
+const cnt=(l,s)=>l.filter(c=>c.status===s).length;
+const col={I:"var(--ok)",P:"var(--warn)",N:"var(--bad)",A:"var(--na)"};
+const pri=c=>c.status==="N"?"High":"Medium";
+const bar=(l,v,max,c)=>`<div class="row"><div class="l">${l}</div><div class="t"><div style="width:${pct(v,max)}%;background:${c}"></div></div><div class="v">${v}</div></div>`;
+const pbar=(l,p)=>`<div class="row"><div class="l">${l}</div><div class="t"><div style="width:${p}%;background:${p>=80?"var(--ok)":p>=60?"var(--warn)":"var(--bad)"}"></div></div><div class="v">${p}%</div></div>`;
+const refs=c=>FW.map(f=>c[f[0]]?`<span class="ref" title="${f[1]}">${f[1].split(" ")[0]} ${c[f[0]]}</span>`:"").join("")||'<span class="muted">Unmapped</span>';
+const fwList=k=>C.filter(c=>c[k]);
+const gaps=()=>C.filter(c=>c.status==="N"||c.status==="P").sort((a,b)=>(a.status>b.status?-1:1)-0||0);
+
+const sel=(t,id,f,o,v)=>`<select data-t="${t}" data-id="${id}" data-f="${f}">${o.map(x=>`<option ${x==v?"selected":""}>${x}</option>`).join("")}</select>`;
+const fi=(f,k,ph)=>`<input data-form="${f}" data-k="${k}" placeholder="${ph}">`;
+const fsel=(f,k,o)=>`<select data-form="${f}" data-k="${k}">${o.map(x=>`<option>${x}</option>`).join("")}</select>`;
+const rate=s=>s>=15?"High":s>=8?"Medium":"Low";
+const AUDITS=["ISO 27001:2022 Internal Audit","SOC 2 Type II Audit","NIST CSF Assessment","CIS Controls Review"];
+const heat=()=>{let x='<div class="heat">';for(let l=5;l>=1;l--){x+=`<b>${l}</b>`;for(let i=1;i<=5;i++){const n=RK.filter(r=>r.status!=="Closed"&&r.likelihood==l&&r.impact==i).length,s=l*i;x+=`<div class="hc" style="background:${s>=15?"#dc2626":s>=8?"#f97316":s>=5?"#facc15":"#4ade80"}" title="Likelihood ${l}, impact ${i}">${n}</div>`}}return x+"<span></span>"+[1,2,3,4,5].map(i=>`<b>${i}</b>`).join("")+'</div><div class="muted" style="text-align:center;margin-top:6px">Impact across, likelihood up. Open risks only.</div>'};
+const fRows=(l,ed)=>`<div class="tw"><table><tr><th>ID</th><th>Audit</th><th>Finding</th><th>Severity</th><th>Status</th><th>Assigned to</th><th>Date identified</th>${ed?"<th></th>":""}</tr>${l.map(f=>`<tr><td>AF-${String(f.id).padStart(3,"0")}</td><td>${f.audit}</td><td>${f.finding}</td><td>${ed?sel("findings",f.id,"severity",["High","Medium","Low"],f.severity):`<span class="pill p-${f.severity}">${f.severity}</span>`}</td><td>${ed?sel("findings",f.id,"status",["Open","In Progress","Closed"],f.status):f.status}</td><td>${f.assignee}</td><td>${f.found}</td>${ed?`<td><button class="btn g" data-del="/api/findings/${f.id}">Delete</button></td>`:""}</tr>`).join("")||'<tr><td colspan="8" class="muted">No findings yet.</td></tr>'}</table></div>`;
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+const pages={
+risk(){const l=[...RK].sort((a,b)=>b.likelihood*b.impact-a.likelihood*a.impact);return `<h1>Risk register</h1>
+<div class="grid k3"><div class="card"><h2>Risk heatmap</h2>${heat()}</div>
+<div class="card"><h2>Add a risk</h2><div class="bar">${fi("risks","title","Risk description")}${fsel("risks","dept",DEPTS)}<label>Likelihood ${fsel("risks","likelihood",[1,2,3,4,5])}</label><label>Impact ${fsel("risks","impact",[1,2,3,4,5])}</label><button class="btn" data-add="risks">Add risk</button></div>
+<p class="muted">Score is likelihood times impact: 15 or more is high, 8 to 14 medium, below 8 low.</p></div></div>
+<div class="card tw" style="margin-top:14px"><table><tr><th>Risk</th><th>Department</th><th>Likelihood</th><th>Impact</th><th>Score</th><th>Rating</th><th>Status</th><th></th></tr>
+${l.map(r=>{const s=r.likelihood*r.impact,g=rate(s);return `<tr><td>${r.title}</td><td>${sel("risks",r.id,"dept",DEPTS,r.dept)}</td><td>${sel("risks",r.id,"likelihood",[1,2,3,4,5],r.likelihood)}</td><td>${sel("risks",r.id,"impact",[1,2,3,4,5],r.impact)}</td><td>${s}</td><td><span class="pill p-${g}">${g}</span></td><td>${sel("risks",r.id,"status",["Open","Mitigating","Closed"],r.status)}</td><td><button class="btn g" data-del="/api/risks/${r.id}">Delete</button></td></tr>`}).join("")}</table></div>`},
+aud(){return `<h1>Audit findings</h1><div class="card"><h2>Record a finding</h2><div class="bar">${fsel("findings","audit",AUDITS)}${fi("findings","finding","What did the audit find?")}${fsel("findings","severity",["High","Medium","Low"])}${fsel("findings","assignee",Object.values(owners))}<button class="btn" data-add="findings">Add finding</button></div></div><div class="card" style="margin-top:14px">${fRows(FD,true)}</div>`},
+evi(){return `<h1>Evidence</h1><div class="card"><h2>Upload evidence for a control</h2><div class="bar"><select id="ec">${C.map(c=>`<option value="${c.id}">${c.id} ${c.title}</option>`).join("")}</select><input type="file" id="ef"><button class="btn" data-up="1">Upload</button><span class="muted">Up to 15 MB per file</span></div></div>
+<div class="card tw" style="margin-top:14px"><table><tr><th>Control</th><th>File</th><th>Size</th><th>Uploaded by</th><th>Date</th><th></th></tr>${EV.map(e=>`<tr><td>${e.control_id}</td><td><a href="/api/evidence/${e.id}/download">${e.filename}</a></td><td>${kb(e.size)}</td><td>${e.uploader}</td><td>${e.created}</td><td><button class="btn g" data-del="/api/evidence/${e.id}">Delete</button></td></tr>`).join("")||'<tr><td colspan="6" class="muted">No evidence uploaded yet. Choose a control and a file above.</td></tr>'}</table></div>`},
+usr(){return `<h1>Users</h1><div class="card"><h2>Add a user</h2><div class="bar">${fi("users","name","Full name")}${fi("users","email","Email")}${fsel("users","role",["viewer","manager","admin"])}<input data-form="users" data-k="password" type="password" placeholder="Password (8+ characters)"><button class="btn" data-add="users">Add user</button></div><p class="muted">Admins manage users and everything else. Managers edit records. Viewers can only read.</p></div>
+<div class="card tw" style="margin-top:14px"><table><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr>${US.map(u=>`<tr><td>${u.name}</td><td>${u.email}</td><td>${u.role}</td><td>${u.id===me.id?"You":`<button class="btn g" data-del="/api/users/${u.id}">Delete</button>`}</td></tr>`).join("")}</table></div>`},
+
+dash(){const s=score(C),oR=RK.filter(r=>r.status!=="Closed"),oF=FD.filter(f=>f.status!=="Closed");
+return `<h1>Dashboard</h1><div class="grid k4">
+<div class="card kpi"><i style="background:#fee2e2">&#9888;</i><div><span>Open risks</span><b>${oR.length}</b></div></div>
+<div class="card kpi"><i style="background:#dcfce7">&#9919;</i><div><span>Controls tracked</span><b>${C.length}</b></div></div>
+<div class="card kpi"><i style="background:#fef3c7">&#9998;</i><div><span>Open audit findings</span><b>${oF.length}</b></div></div>
+<div class="card kpi"><i style="background:#dcfce7">&#10003;</i><div><span>Compliance score</span><b>${s}%</b></div></div></div>
+<div class="grid k3" style="margin-top:14px"><div class="card"><h2>Risk heatmap</h2>${heat()}</div>
+<div class="card"><h2>Framework readiness</h2>${FW.map(f=>pbar(f[1],score(fwList(f[0])))).join("")}<h2 style="margin-top:16px">Controls status</h2>${["I","P","N","A"].map(k=>bar(SL[k].replace(" implemented",""),cnt(C,k),C.length,col[k])).join("")}</div>
+<div class="card"><h2>Department progress</h2>${DEPTS.map(d=>pbar(d,score(C.filter(c=>c.dept===d)))).join("")}</div></div>
+<div class="card" style="margin-top:14px"><h2>Recent audit findings</h2>${fRows(FD.slice(0,5),false)}</div>`},
+
+reg(){const l=C.filter(c=>(!F.q||(c.title+c.id).toLowerCase().includes(F.q.toLowerCase()))&&(!F.st||c.status===F.st)&&(!F.dp||c.dept===F.dp));
+return `<h1>Compliance register</h1>
+<div class="bar"><input id="q" placeholder="Search controls" value="${F.q}"><select id="st"><option value="">All statuses</option>${Object.entries(SL).map(([k,v])=>`<option value="${k}" ${F.st===k?"selected":""}>${v}</option>`).join("")}</select>
+<select id="dp"><option value="">All departments</option>${DEPTS.map(d=>`<option ${F.dp===d?"selected":""}>${d}</option>`).join("")}</select><span class="muted">${l.length} of ${C.length} controls</span></div>
+<div class="card tw"><table><tr><th>ID</th><th>Control</th><th>Framework mapping</th><th>Status</th><th>Responsible department</th><th>Owner</th><th>Due</th></tr>
+${l.map(c=>`<tr><td>${c.id}</td><td>${c.title}</td><td>${refs(c)}</td>
+<td><select data-id="${c.id}" data-f="status">${Object.entries(SL).map(([k,v])=>`<option value="${k}" ${c.status===k?"selected":""}>${v}</option>`).join("")}</select></td>
+<td><select data-id="${c.id}" data-f="dept">${DEPTS.map(d=>`<option ${c.dept===d?"selected":""}>${d}</option>`).join("")}</select></td>
+<td>${owners[c.dept]}</td><td>${c.due}</td></tr>`).join("")||'<tr><td colspan="7" class="muted">No controls match these filters. Clear a filter or add a control.</td></tr>'}</table></div>
+<div class="card" style="margin-top:14px"><h2>Add a control</h2><div class="bar" style="margin:0">
+<input data-form="controls" data-k="title" placeholder="Control title"><select data-form="controls" data-k="dept">${DEPTS.map(d=>`<option>${d}</option>`).join("")}</select>
+<input data-form="controls" data-k="iso" placeholder="ISO ref (A.5.1)" size="14"><input data-form="controls" data-k="nist" placeholder="NIST ref (PR.AC-1)" size="16"><input data-form="controls" data-k="cis" placeholder="CIS ref (5.1)" size="12">
+<button class="btn" data-add="controls">Add control</button></div></div>`},
+
+map(){const l=fwList(fwTab),f=FW.find(x=>x[0]===fwTab);
+return `<h1>Framework mapping</h1>
+<div class="bar tabs">${FW.map(x=>`<button data-tab="${x[0]}" class="${fwTab===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
+<div class="grid k4" style="margin-bottom:14px">
+<div class="card"><span class="muted">Mapped controls</span><div class="big">${l.length}</div></div>
+<div class="card"><span class="muted">Coverage of register</span><div class="big">${pct(l.length,C.length)}%</div></div>
+<div class="card"><span class="muted">Readiness</span><div class="big">${score(l)}%</div></div>
+<div class="card"><span class="muted">Unmapped controls</span><div class="big">${C.length-l.length}</div></div></div>
+<div class="card tw"><h2>${f[1]} control matrix</h2><table><tr><th>${f[1]} reference</th><th>Control</th><th>Also maps to</th><th>Status</th><th>Department</th></tr>
+${l.sort((a,b)=>a[fwTab].localeCompare(b[fwTab],undefined,{numeric:true})).map(c=>`<tr><td><b>${c[fwTab]}</b></td><td>${c.title}</td><td>${FW.filter(x=>x[0]!==fwTab&&c[x[0]]).map(x=>`<span class="ref">${x[1].split(" ")[0]} ${c[x[0]]}</span>`).join("")||"-"}</td><td><span class="pill s-${c.status}">${SL[c.status]}</span></td><td>${c.dept}</td></tr>`).join("")}</table></div>`},
+
+gap(){const g=gaps();
+return `<h1>Compliance gaps</h1><div class="muted" style="margin-bottom:12px">${g.length} controls are not fully implemented. Not applicable controls are excluded.</div>
+<div class="card tw"><table><tr><th>Priority</th><th>ID</th><th>Control</th><th>Missing coverage</th><th>Status</th><th>Responsible</th><th>Owner</th><th>Due</th></tr>
+${g.sort((a,b)=>(a.status==="N"?0:1)-(b.status==="N"?0:1)).map(c=>`<tr><td><span class="pill p-${pri(c)}">${pri(c)}</span></td><td>${c.id}</td><td>${c.title}</td><td>${refs(c)}</td><td><span class="pill s-${c.status}">${SL[c.status]}</span></td><td>${c.dept}</td><td>${owners[c.dept]}</td><td>${c.due}</td></tr>`).join("")}</table></div>`},
+
+dep(){return `<h1>Department responsibilities</h1><div class="grid k3">
+${DEPTS.map(d=>{const l=C.filter(c=>c.dept===d);return `<div class="card"><h2>${d}</h2><div class="muted">Owner: ${owners[d]}</div>
+<div class="big">${score(l)}%</div><div class="muted">${l.length} controls assigned</div>
+<div style="margin-top:8px">${["I","P","N"].map(k=>`<span class="pill s-${k}" style="margin-right:4px">${cnt(l,k)} ${SL[k].split(" ")[0]}</span>`).join("")}</div></div>`}).join("")}</div>`},
+
+rep(){const s=score(C),g=gaps(),lvl=s>=90?"Audit ready":s>=75?"Nearly ready":s>=50?"Needs remediation":"Not ready";
+return `<h1>Compliance readiness report</h1>
+<div class="card"><span class="muted">Overall readiness</span><div class="big">${s}%</div><b>${lvl}</b>
+<p class="muted">${cnt(C,"I")} implemented, ${cnt(C,"P")} partial, ${cnt(C,"N")} not implemented and ${cnt(C,"A")} not applicable across ${C.length} controls. Partial controls count as half. ${C.filter(c=>c.status==="I"&&!EV.some(e=>e.control_id===c.id)).length} implemented controls have no evidence uploaded yet.</p>
+<button class="btn" id="copy">Copy summary</button> <a class="btn g" href="/api/export/controls.csv">Controls CSV</a> <a class="btn g" href="/api/export/risks.csv">Risks CSV</a> <a class="btn g" href="/api/export/findings.csv">Findings CSV</a> <span id="cm" class="muted"></span></div>
+<div class="grid k3" style="margin-top:14px"><div class="card"><h2>By framework</h2>${FW.map(f=>pbar(f[1],score(fwList(f[0])))).join("")}</div>
+<div class="card"><h2>By department</h2>${DEPTS.map(d=>pbar(d,score(C.filter(c=>c.dept===d)))).join("")}</div>
+<div class="card"><h2>Remediation load</h2>${bar("High priority",cnt(C,"N"),C.length,"var(--bad)")}${bar("Medium priority",cnt(C,"P"),C.length,"var(--warn)")}${bar("Resolved",cnt(C,"I"),C.length,"var(--ok)")}</div></div>
+<div class="card" style="margin-top:14px"><h2>Actions needed before audit</h2><ol>${g.filter(c=>c.status==="N").map(c=>`<li><b>${c.title}</b> - ${c.dept} (${owners[c.dept]}), due ${c.due}</li>`).join("")||"<li>No high priority gaps.</li>"}</ol></div>`}
+};
+function summary(){return `GRC readiness: ${score(C)}%\n`+FW.map(f=>`${f[1]}: ${score(fwList(f[0]))}%`).join("\n")+`\nOpen gaps: ${gaps().length} (${cnt(C,"N")} high priority)\n`+gaps().filter(c=>c.status==="N").map(c=>`- ${c.title} (${c.dept}, due ${c.due})`).join("\n")}
+
+const items=[["dash","Dashboard"],["risk","Risks"],["reg","Compliance register"],["map","Framework mapping"],["gap","Gaps"],["aud","Audit findings"],["evi","Evidence"],["dep","Departments"],["rep","Reports"],["usr","Users"]];
+function render(){const it=items.filter(i=>i[0]!=="usr"||me.role==="admin");if(!it.some(i=>i[0]===view))view="dash";
+$("#usr").innerHTML=`<div>${me.name}<br><span style="color:#9fb3d9">${me.role}</span></div><button class="btn g" data-pw="1">Password</button><button class="btn g" data-out="1">Sign out</button>`;
+$("#nav").innerHTML=it.map(i=>`<button data-v="${i[0]}" class="${view===i[0]?"on":""}">${i[1]}</button>`).join("")+`<h4>Frameworks</h4>${FW.map(f=>`<div class="fw">${f[1]}</div>`).join("")}`;
+$("#main").innerHTML=pages[view]()}
+document.addEventListener("click",async e=>{
+const t=e.target,d=t.dataset,reload=async()=>{await load();render()};
+try{
+if(d.v){view=d.v;render()}
+else if(d.tab){fwTab=d.tab;render()}
+else if(d.add){const b={};document.querySelectorAll(`[data-form="${d.add}"]`).forEach(i=>b[i.dataset.k]=i.value);await api("/api/"+d.add,{m:"POST",b});await reload()}
+else if(d.del){if(confirm("Delete this record?")){await api(d.del,{m:"DELETE"});await reload()}}
+else if(d.up){const f=$("#ef").files[0];if(!f)return alert("Choose a file first");await api("/api/evidence/"+$("#ec").value,{m:"POST",raw:f,name:f.name});await reload()}
+else if(t.id==="login"){await api("/api/login",{m:"POST",b:{email:$("#le").value,password:$("#lp").value}});boot()}
+else if(d.out){await api("/api/logout",{m:"POST",b:{}});me=null;showLogin()}
+else if(d.pw){const c=prompt("Current password"),n=c&&prompt("New password (8 or more characters)");if(n){await api("/api/password",{m:"POST",b:{current:c,next:n}});alert("Password changed")}}
+else if(t.id==="copy"){const m=$("#cm");try{navigator.clipboard.writeText(summary()).then(()=>m.textContent="Copied",()=>m.textContent="Copy blocked by the browser")}catch(x){m.textContent="Copy blocked by the browser"}}
+}catch(x){}
+});
+document.addEventListener("change",async e=>{const t=e.target,d=t.dataset;
+if(d.f){try{await api(`/api/${d.t||"controls"}/${d.id}`,{m:"PATCH",b:{[d.f]:t.value}})}catch(x){}await load();render()}
+else if(t.id==="st"||t.id==="dp"){F[t.id]=t.value;render()}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){F.q=e.target.value;const p=e.target.selectionStart;render();const q=$("#q");q.focus();q.setSelectionRange(p,p)}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="lp")$("#login").click()});
+boot();
+</script>
+</body>
+</html>
